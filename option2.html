@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hygienie Pillow Covers — Trade Theme Default Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121212;
+    --grey:#6a6a6a;
+    --line:#e5e5e5;
+    --card:#f7f7f7;
+    --band:#f2f2f2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Archivo',Arial,sans-serif;color:var(--ink);background:#fff;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px;}
+  @media(max-width:768px){.wrap{padding:0 16px;}}
+  a{color:inherit;}
+
+  /* Announcement + header — Trade default dark */
+  .announce{background:#000;color:#fff;font-size:12px;text-align:center;padding:8px 12px;}
+  header{background:#121212;color:#fff;}
+  .header-in{display:flex;align-items:center;gap:28px;padding:16px 0;}
+  .logo{font-weight:600;font-size:20px;letter-spacing:.04em;text-transform:uppercase;}
+  nav{display:flex;gap:20px;font-size:13px;color:#dcdcdc;flex:1;}
+  nav span{cursor:pointer;}
+  nav span:after{content:' ⌄';font-size:10px;}
+  nav span.plain:after{content:'';}
+  .header-right{display:flex;gap:18px;font-size:13px;color:#dcdcdc;align-items:center;}
+  @media(max-width:860px){nav{display:none;}}
+
+  /* Product layout — Trade demo: info LEFT, media RIGHT */
+  .product{padding:44px 0 30px;}
+  .pgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start;}
+  @media(max-width:860px){.pgrid{grid-template-columns:1fr;}}
+
+  h1{font-size:34px;font-weight:400;line-height:1.2;margin-bottom:14px;}
+  .price{font-size:15px;margin-bottom:6px;}
+  .tax{font-size:12px;color:var(--grey);margin-bottom:22px;}
+  .tax a{text-decoration:underline;}
+  .desc{font-size:13.5px;color:#2c2c2c;margin-bottom:10px;}
+  .desc b{font-weight:600;}
+  .desc-list{font-size:13.5px;color:#2c2c2c;margin:0 0 22px 0;list-style:none;}
+  .desc-list li{margin-bottom:6px;}
+
+  .rows{margin-top:8px;}
+  .row{border-top:1px solid var(--line);}
+  .row:last-of-type{border-bottom:1px solid var(--line);}
+  .row summary{list-style:none;display:flex;align-items:center;gap:10px;padding:15px 2px;cursor:pointer;font-size:13.5px;font-weight:500;}
+  .row summary::-webkit-details-marker{display:none;}
+  .row summary .chev{margin-left:auto;color:var(--grey);font-size:11px;transition:transform .2s;}
+  .row[open] summary .chev{transform:rotate(180deg);}
+  .row-body{padding:0 2px 16px 26px;font-size:13px;color:#3a3a3a;}
+  .row-body ul{margin-left:16px;}
+  .row-body li{margin-bottom:4px;}
+  .ric{font-size:14px;color:var(--ink);}
+
+  .share{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-top:18px;cursor:pointer;}
+
+  /* Media — right column */
+  .media-card{background:var(--card);border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;aspect-ratio:1/1.05;}
+  .media-card img{width:100%;height:100%;object-fit:cover;}
+  .thumbs{display:flex;gap:12px;margin-top:16px;}
+  .thumb{width:88px;height:88px;border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;padding:4px;background:#fff;}
+  .thumb.active{border:1.5px solid #121212;}
+  .thumb img{width:100%;height:100%;object-fit:cover;border-radius:3px;}
+
+  /* Quick order list */
+  .qol{padding:26px 0 46px;}
+  .qol-table{width:100%;border-collapse:collapse;}
+  .qol-table th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);font-weight:500;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);}
+  .qol-table th.r,.qol-table td.r{text-align:right;}
+  .qol-table td{padding:14px 8px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:middle;}
+  .vname{font-weight:500;}
+  .sku{font-size:10.5px;letter-spacing:.06em;color:var(--grey);text-transform:uppercase;margin-top:2px;}
+  .vrow{display:flex;align-items:center;gap:14px;}
+  .vswatch{width:34px;height:34px;border-radius:4px;border:1px solid var(--line);flex:none;}
+  .stepper{display:inline-flex;align-items:center;border:1px solid #c9c9c9;border-radius:5px;overflow:hidden;}
+  .stepper button{background:#fff;border:none;width:34px;height:38px;font-size:15px;cursor:pointer;color:#121212;}
+  .stepper span{width:36px;text-align:center;font-size:13px;}
+  .qol-foot{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 8px 0;}
+  .viewcart{border:1px solid #c9c9c9;background:#fff;border-radius:5px;padding:11px 22px;font-family:inherit;font-size:13px;cursor:pointer;}
+  .totals{text-align:center;font-size:13px;color:var(--grey);}
+  .totals b{display:block;color:var(--ink);font-weight:500;font-size:14px;}
+  .subtotal{text-align:right;font-size:13px;color:var(--grey);}
+  .subtotal b{display:block;color:var(--ink);font-weight:500;font-size:14px;}
+  .subnote{font-size:11px;color:#8a8a8a;margin-top:6px;}
+  .subnote a{text-decoration:underline;}
+
+  /* Related — grey band like "Other industry favorites" */
+  .related{background:var(--band);padding:54px 0 64px;}
+  .related h2{font-size:22px;font-weight:500;margin-bottom:28px;}
+  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  @media(max-width:960px){.cards{grid-template-columns:repeat(2,1fr);}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;}
+  .cimg{aspect-ratio:1/1.1;border-radius:4px;margin-bottom:12px;}
+  .card h3{font-size:13.5px;font-weight:400;margin:0 4px 4px;}
+  .card p{font-size:13px;color:var(--ink);margin:0 4px 8px;}
+
+  footer{background:#121212;color:#bdbdbd;font-size:12px;padding:34px 0;}
+  .f-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+</style>
+</head>
+<body>
+
+<div class="announce">🇬🇧 Handmade in the UK | 🪡 Tailored to your couch style | 🌍 Shipping worldwide | Made to order in 8–10 working days</div>
+
+<header>
+  <div class="wrap header-in">
+    <div class="logo">Hygienie Covers</div>
+    <nav><span>Shop</span><span class="plain">About Us</span><span class="plain">Contact Us</span></nav>
+    <div class="header-right"><span>United Kingdom | GBP £ ⌄</span><span>🔍</span><span>👤</span><span>🛒</span></div>
+  </div>
+</header>
+
+<section class="product">
+  <div class="wrap pgrid">
+
+    <!-- Info column (left, per Trade demo) -->
+    <div>
+      <h1>Hygienie Pillow Covers</h1>
+      <div class="price">£39.99 GBP</div>
+      <div class="tax">Taxes included. <a href="#">Shipping</a> calculated at checkout.</div>
+
+      <p class="desc"><b>Premium, custom-made pillow covers for superior hygiene &amp; efficiency.</b></p>
+      <p class="desc">Wipe-clean, medical-grade covers that protect your treatment area and let you turn your room over quickly between clients — for aesthetic practitioners, waxing specialists and beauty therapists.</p>
+      <ul class="desc-list">
+        <li>⚕️ <b>Medical-Grade Protection</b> – antimicrobial &amp; anti-fungal</li>
+        <li>🌱 <b>Sustainable &amp; Vegan</b> – ethically made in the UK</li>
+        <li>💰 <b>Cost-Saving</b> – reduce waste and save</li>
+      </ul>
+
+      <div class="rows">
+        <details class="row">
+          <summary><span class="ric">☆</span> Product features <span class="chev">▾</span></summary>
+          <div class="row-body">
+            <ul>
+              <li>Zip fastening — secure fit without slipping</li>
+              <li>Non-sticky surface for client comfort</li>
+              <li>Antibacterial, antifungal, fire-retardant (Crib 5), UV-resistant</li>
+              <li>Dimensions: 70 cm × 50 cm — pillow not included</li>
+              <li>1,000,000 abrasion rubs · stain resistant</li>
+            </ul>
+          </div>
+        </details>
+        <details class="row">
+          <summary><span class="ric">❧</span> Materials and care <span class="chev">▾</span></summary>
+          <div class="row-body">Vinyl &amp; cotton backed. Clean with clear antibacterial spray or clinical wipes, wipe down with a damp cloth, air dry fully. Avoid bleach, acetone, alcohol, Barbicide and solvents.</div>
+        </details>
+        <details class="row">
+          <summary><span class="ric">☑</span> Shipping &amp; processing <span class="chev">▾</span></summary>
+          <div class="row-body">Custom-made in-house — please allow 8–10 working days. ⚠ Final Sale: due to the bespoke nature of our products, all sales are final.</div>
+        </details>
+      </div>
+
+      <div class="share">⤴ Share</div>
+    </div>
+
+    <!-- Media column (right, per Trade demo) -->
+    <div>
+      <div class="media-card">
+        <img id="m" src="https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Tan_Flake_Grey_Noir_9_16.jpg?v=1782436070&width=1200" alt="Hygienie Pillow Covers">
+      </div>
+      <div class="thumbs">
+        <div class="thumb active" onclick="sw(this,'https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Tan_Flake_Grey_Noir_9_16.jpg?v=1782436070&width=1200')"><img src="https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Tan_Flake_Grey_Noir_9_16.jpg?v=1782436070&width=300" alt=""></div>
+        <div class="thumb" onclick="sw(this,'https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Noir_Flake_Grey_Snow_White_Tan_3_2.jpg?v=1782436163&width=1200')"><img src="https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Noir_Flake_Grey_Snow_White_Tan_3_2.jpg?v=1782436163&width=300" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Order List — Trade's signature section -->
+<section class="qol">
+  <div class="wrap">
+    <table class="qol-table">
+      <thead><tr><th>Variant</th><th>Quantity</th><th class="r">Price</th><th class="r">Variant total</th></tr></thead>
+      <tbody>
+        <tr><td><div class="vrow"><span class="vswatch" style="background:#f3eee4"></span><div><div class="vname">Snow White (Cream/White)</div><div class="sku">PILLOWS-1</div></div></div></td><td><div class="stepper"><button>−</button><span>0</span><button>+</button></div></td><td class="r">£39.99/ea</td><td class="r">£0.00</td></tr>
+        <tr><td><div class="vrow"><span class="vswatch" style="background:#b9ab9b"></span><div><div class="vname">Mushroom</div><div class="sku">PILLOWS-2</div></div></div></td><td><div class="stepper"><button>−</button><span>0</span><button>+</button></div></td><td class="r">£39.99/ea</td><td class="r">£0.00</td></tr>
+        <tr><td><div class="vrow"><span class="vswatch" style="background:#1c1b19"></span><div><div class="vname">Noir</div><div class="sku">PILLOWS-3</div></div></div></td><td><div class="stepper"><button>−</button><span>0</span><button>+</button></div></td><td class="r">£39.99/ea</td><td class="r">£0.00</td></tr>
+        <tr><td><div class="vrow"><span class="vswatch" style="background:#dcd4c7"></span><div><div class="vname">Flake</div><div class="sku">PILLOWS-4</div></div></div></td><td><div class="stepper"><button>−</button><span>0</span><button>+</button></div></td><td class="r">£39.99/ea</td><td class="r">£0.00</td></tr>
+        <tr><td><div class="vrow"><span class="vswatch" style="background:#4a392e"></span><div><div class="vname">Chocolate</div><div class="sku">PILLOW-5</div></div></div></td><td><div class="stepper"><button>−</button><span>0</span><button>+</button></div></td><td class="r">£39.99/ea</td><td class="r">£0.00</td></tr>
+      </tbody>
+    </table>
+    <div class="qol-foot">
+      <button class="viewcart">View cart</button>
+      <div class="totals"><b>0</b>Total items</div>
+      <div class="subtotal"><b>£0.00</b>Product subtotal
+        <div class="subnote">Taxes included. Discounts and <a href="#">shipping</a> calculated at checkout.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related products band -->
+<section class="related">
+  <div class="wrap">
+    <h2>Other industry favorites</h2>
+    <div class="cards">
+      <div class="card"><div class="cimg" style="background:linear-gradient(160deg,#e4dacb,#c9a97e)"></div><h3>Standard Beauty Cover</h3><p>From £49.99 GBP</p></div>
+      <div class="card"><div class="cimg" style="background:linear-gradient(160deg,#dcd4c7,#a6947f)"></div><h3>Wider Treatment Cover</h3><p>From £59.99 GBP</p></div>
+      <div class="card"><div class="cimg" style="background:linear-gradient(160deg,#f3eee4,#dcd4c7)"></div><h3>Aesthetic Cover</h3><p>From £44.99 GBP</p></div>
+      <div class="card"><div class="cimg" style="background:linear-gradient(160deg,#9aa88f,#7c8a72)"></div><h3>Mini Treatment Mat</h3><p>From £24.99 GBP</p></div>
+      <div class="card"><div class="cimg" style="background:linear-gradient(160deg,#4a392e,#1c1b19)"></div><h3>Stool Cover</h3><p>From £19.99 GBP</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f-in">
+    <div>© 2026 Hygienie Covers</div>
+    <div>Privacy policy · Refund policy · Terms of service · Shipping policy · Contact information</div>
+  </div>
+</footer>
+
+<script>
+function sw(t,s){document.getElementById('m').src=s;document.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));t.classList.add('active');}
+document.querySelectorAll('.stepper').forEach(st=>{const[m,p]=st.querySelectorAll('button');const v=st.querySelector('span');m.onclick=()=>v.textContent=Math.max(0,+v.textContent-1);p.onclick=()=>v.textContent=+v.textContent+1;});
+</script>
+</body>
+</html>
