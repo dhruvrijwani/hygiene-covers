@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hygienie Pillow Covers — Horizon Theme Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --warm-white:#FBF8F3;
+    --soft-beige:#F1EAE0;
+    --stone:#DDD5C9;
+    --taupe:#A6947F;
+    --taupe-deep:#8A7763;
+    --sage:#9AA88F;
+    --sage-deep:#7C8A72;
+    --ink:#1C1B18;
+    --ink-soft:#5C574F;
+    --line:#E5DED2;
+    --serif:'Marcellus',serif;
+    --sans:'Figtree',sans-serif;
+    --r:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans);background:var(--warm-white);color:var(--ink);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 44px;}
+  @media(max-width:768px){.wrap{padding:0 20px;}}
+  section{position:relative;}
+
+  .map-toggle{position:fixed;bottom:20px;right:20px;z-index:99;background:var(--ink);color:var(--warm-white);border:none;font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border-radius:99px;cursor:pointer;}
+  .h-tag{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--taupe-deep);color:#fff;padding:4px 10px;border-radius:4px;position:absolute;top:10px;left:10px;z-index:5;}
+  body.show-map .h-tag{display:inline-block;}
+
+  /* Announcement + header */
+  .announce{background:var(--ink);color:var(--warm-white);text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;}
+  header{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:20px 0;}
+  nav{display:flex;gap:26px;}
+  nav a{color:var(--ink-soft);text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;}
+  nav a:hover{color:var(--ink);}
+  .logo{font-family:var(--serif);font-size:22px;letter-spacing:.14em;text-transform:uppercase;}
+  .hicons{display:flex;gap:18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+  .hicons span{cursor:pointer;}
+  @media(max-width:860px){nav{display:none;}}
+
+  /* Product — editorial 2-up gallery + sticky info */
+  .product{padding:48px 0 90px;}
+  .pgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:start;}
+  @media(max-width:960px){.pgrid{grid-template-columns:1fr;gap:36px;}}
+  .gal{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .gal .tile{border-radius:var(--r);overflow:hidden;background:var(--soft-beige);aspect-ratio:4/5;}
+  .gal .tile.wide{grid-column:1/-1;aspect-ratio:16/10;}
+  .gal img{width:100%;height:100%;object-fit:cover;}
+  .gal .swatch-tile{display:flex;align-items:flex-end;padding:20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);}
+
+  .info{position:sticky;top:104px;}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe-deep);margin-bottom:12px;}
+  .info h1{font-size:40px;line-height:1.12;margin-bottom:12px;}
+  .price-row{display:flex;align-items:baseline;gap:14px;margin-bottom:4px;}
+  .price{font-size:20px;}
+  .tax{font-size:12px;color:var(--ink-soft);margin-bottom:22px;}
+  .lede{font-size:15px;color:var(--ink-soft);max-width:44ch;margin-bottom:26px;}
+
+  .opt-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;}
+  .opt-label span{color:var(--ink-soft);text-transform:none;letter-spacing:0;}
+  .swatches{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px;}
+  .sw{width:38px;height:38px;border-radius:50%;cursor:pointer;border:1px solid rgba(0,0,0,.08);}
+  .sw.sel{outline:1.5px solid var(--ink);outline-offset:3px;}
+
+  .buy{display:flex;gap:14px;margin-bottom:12px;}
+  .qty{display:flex;align-items:center;border:1px solid var(--ink);border-radius:99px;padding:0 6px;}
+  .qty button{background:none;border:none;width:38px;height:52px;font-size:16px;cursor:pointer;color:var(--ink);}
+  .qty span{width:30px;text-align:center;font-size:15px;}
+  .atc{flex:1;background:var(--ink);color:var(--warm-white);border:none;border-radius:99px;font-family:var(--sans);font-size:13px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+  .atc:hover{background:var(--taupe-deep);}
+  .buy-now{width:100%;background:none;border:1px solid var(--ink);border-radius:99px;color:var(--ink);font-family:var(--sans);font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:15px;cursor:pointer;margin-bottom:24px;}
+  .buy-now:hover{background:var(--soft-beige);}
+
+  .mini-usps{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-bottom:28px;}
+  .mu{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink-soft);}
+  .mu i{font-style:normal;width:34px;height:34px;flex:none;border:1px solid var(--stone);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--taupe-deep);font-size:14px;}
+
+  .rows{border-top:1px solid var(--line);}
+  .row{border-bottom:1px solid var(--line);}
+  .row summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:17px 0;cursor:pointer;font-size:13px;letter-spacing:.12em;text-transform:uppercase;}
+  .row summary::-webkit-details-marker{display:none;}
+  .row summary:after{content:'+';font-size:18px;color:var(--taupe-deep);}
+  .row[open] summary:after{content:'–';}
+  .row-body{padding:0 0 20px;font-size:14px;color:var(--ink-soft);}
+  .row-body ul{margin-left:18px;}
+  .row-body li{margin-bottom:5px;}
+
+  /* Marquee */
+  .marquee{background:var(--sage);color:#fff;overflow:hidden;padding:16px 0;}
+  .marquee-track{display:flex;gap:56px;white-space:nowrap;font-size:13px;letter-spacing:.2em;text-transform:uppercase;animation:scroll 28s linear infinite;width:max-content;}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee-track{animation:none;}}
+
+  /* Editorial split */
+  .story{padding:110px 0;}
+  .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+  @media(max-width:900px){.sgrid{grid-template-columns:1fr;gap:36px;}}
+  .simg{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--stone);}
+  .simg img{width:100%;height:100%;object-fit:cover;}
+  .story h2{font-size:32px;line-height:1.22;margin-bottom:20px;}
+  .story p{color:var(--ink-soft);font-size:15px;margin-bottom:16px;max-width:46ch;}
+  .story a{color:var(--ink);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--taupe);padding-bottom:4px;}
+
+  /* Colour palette */
+  .colour{padding:20px 0 100px;text-align:center;}
+  .colour h2{font-size:32px;margin-bottom:12px;}
+  .colour>.wrap>p{color:var(--ink-soft);max-width:52ch;margin:0 auto 44px;font-size:15px;}
+  .palette{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;max-width:1100px;margin:0 auto;}
+  .chip{aspect-ratio:3/5;border-radius:10px;position:relative;cursor:pointer;transition:transform .25s;}
+  .chip:hover{transform:translateY(-6px);}
+  .chip small{position:absolute;bottom:-28px;left:0;right:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+  @media(max-width:768px){.palette{grid-template-columns:repeat(4,1fr);} .chip small{display:none;}}
+
+  /* FAQ */
+  .faq{background:var(--soft-beige);padding:90px 0;}
+  .faq h2{font-size:30px;text-align:center;margin-bottom:44px;}
+  .faq-in{max-width:720px;margin:0 auto;}
+  .faq .row summary{text-transform:none;letter-spacing:0;font-size:15.5px;font-family:var(--serif);}
+
+  /* Related */
+  .related{padding:96px 0;}
+  .related h2{font-size:30px;text-align:center;margin-bottom:48px;}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr);}}
+  .card .cimg{aspect-ratio:4/5;border-radius:var(--r);margin-bottom:14px;overflow:hidden;}
+  .card .cimg div{width:100%;height:100%;transition:transform .4s;}
+  .card:hover .cimg div{transform:scale(1.05);}
+  .card h3{font-size:16px;margin-bottom:2px;}
+  .card p{font-size:14px;color:var(--ink-soft);}
+
+  /* Signup + footer */
+  .signup{background:var(--sage);color:#fff;padding:80px 0;text-align:center;}
+  .signup h2{font-size:28px;margin-bottom:10px;}
+  .signup p{font-size:14px;opacity:.9;margin-bottom:28px;}
+  .signup form{display:flex;max-width:440px;margin:0 auto;border:1px solid rgba(255,255,255,.6);border-radius:99px;overflow:hidden;}
+  .signup input{flex:1;background:none;border:none;padding:15px 22px;color:#fff;font-size:14px;outline:none;font-family:var(--sans);}
+  .signup input::placeholder{color:rgba(255,255,255,.7);}
+  .signup button{background:#fff;color:var(--sage-deep);border:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:0 26px;cursor:pointer;}
+  footer{background:var(--ink);color:#B8B2A8;padding:56px 0 32px;font-size:13px;}
+  .fgrid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:40px;}
+  footer a{color:#B8B2A8;text-decoration:none;margin-right:22px;}
+  footer a:hover{color:#fff;}
+  .flogo{font-family:var(--serif);font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#fff;}
+
+  /* Cart drawer — Horizon signature: discount code in drawer */
+  .overlay{position:fixed;inset:0;background:rgba(28,27,24,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:100;}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--warm-white);z-index:101;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:-16px 0 44px rgba(0,0,0,.12);}
+  body.cart-open .overlay{opacity:1;pointer-events:auto;}
+  body.cart-open .drawer{transform:translateX(0);}
+  .d-head{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line);}
+  .d-head h3{font-size:18px;}
+  .d-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--ink);}
+  .d-body{flex:1;overflow:auto;padding:24px 26px;}
+  .d-item{display:flex;gap:16px;margin-bottom:20px;}
+  .d-item .di{width:78px;height:96px;border-radius:10px;overflow:hidden;flex:none;background:var(--soft-beige);}
+  .d-item img{width:100%;height:100%;object-fit:cover;}
+  .d-item h4{font-family:var(--serif);font-weight:400;font-size:15px;margin-bottom:2px;}
+  .d-item p{font-size:13px;color:var(--ink-soft);}
+  .discount{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:10px;}
+  .discount input{flex:1;border:none;background:none;padding:12px 18px;font-size:13px;outline:none;font-family:var(--sans);}
+  .discount button{background:var(--soft-beige);border:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:0 18px;cursor:pointer;color:var(--ink);}
+  .d-foot{border-top:1px solid var(--line);padding:20px 26px 26px;}
+  .d-sub{display:flex;justify-content:space-between;font-size:15px;margin-bottom:14px;}
+  .d-checkout{width:100%;background:var(--ink);color:var(--warm-white);border:none;border-radius:99px;padding:16px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);}
+</style>
+</head>
+<body>
+
+<button class="map-toggle" onclick="document.body.classList.toggle('show-map')">Horizon theme mapping</button>
+
+<section>
+  <span class="h-tag">Horizon · Announcement bar</span>
+  <div class="announce">Handmade in the UK &nbsp;·&nbsp; Made to order in 8–10 days &nbsp;·&nbsp; Worldwide shipping</div>
+</section>
+
+<header>
+  <span class="h-tag">Horizon · Header (sticky, transparent-capable, mega menu)</span>
+  <div class="wrap header-in">
+    <nav><a href="#">Shop</a><a href="#">Colours</a><a href="#">About</a><a href="#">Contact</a></nav>
+    <div class="logo">Hygienie Covers</div>
+    <div class="hicons"><span>Search</span><span>Account</span><span onclick="document.body.classList.add('cart-open')">Cart (1)</span></div>
+  </div>
+</header>
+
+<section class="product">
+  <span class="h-tag">Horizon · Product section (flexible nested blocks, native swatches)</span>
+  <div class="wrap pgrid">
+
+    <div class="gal">
+      <div class="tile wide"><img src="https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Noir_Flake_Grey_Snow_White_Tan_3_2.jpg?v=1782436163&width=1400" alt="Hygienie pillow covers stacked"></div>
+      <div class="tile"><img src="https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Tan_Flake_Grey_Noir_9_16.jpg?v=1782436070&width=800" alt="Pillow cover detail"></div>
+      <div class="tile swatch-tile" style="background:linear-gradient(160deg,#DCD4C7,#A6947F)">Detail · Zip fastening</div>
+      <div class="tile swatch-tile" style="background:linear-gradient(160deg,#9AA88F,#7C8A72)">In the studio</div>
+      <div class="tile"><img src="https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Tan_Flake_Grey_Noir_9_16.jpg?v=1782436070&width=800" alt="Colour range"></div>
+    </div>
+
+    <div class="info">
+      <div class="eyebrow">Medical-grade · Vegan · Made in the UK</div>
+      <h1>Hygienie Pillow Cover</h1>
+      <div class="price-row"><span class="price">£39.99</span></div>
+      <div class="tax">Taxes included. Shipping calculated at checkout.</div>
+      <p class="lede">A wipe-clean, antimicrobial pillow cover made for treatment rooms. Refresh your space between clients in seconds — no laundry, no downtime.</p>
+
+      <div class="opt-label">Colour — <span id="cn">Flake</span></div>
+      <div class="swatches">
+        <div class="sw" style="background:#F3EEE4" data-n="Snow White"></div>
+        <div class="sw" style="background:#B9AB9B" data-n="Mushroom"></div>
+        <div class="sw sel" style="background:#DCD4C7" data-n="Flake"></div>
+        <div class="sw" style="background:#C9A97E" data-n="Tan"></div>
+        <div class="sw" style="background:#A6947F" data-n="Taupe"></div>
+        <div class="sw" style="background:#9AA88F" data-n="Sage"></div>
+        <div class="sw" style="background:#4A392E" data-n="Chocolate"></div>
+        <div class="sw" style="background:#1C1B19" data-n="Noir"></div>
+      </div>
+
+      <div class="buy">
+        <div class="qty"><button onclick="q(-1)">−</button><span id="qv">1</span><button onclick="q(1)">+</button></div>
+        <button class="atc" onclick="document.body.classList.add('cart-open')">Add to cart</button>
+      </div>
+      <button class="buy-now">Buy it now</button>
+
+      <div class="mini-usps">
+        <div class="mu"><i>⚕</i>Antimicrobial &amp; antifungal</div>
+        <div class="mu"><i>✦</i>Wipe-clean in seconds</div>
+        <div class="mu"><i>✂</i>Made to order in the UK</div>
+        <div class="mu"><i>✿</i>Vegan materials</div>
+      </div>
+
+      <div class="rows">
+        <details class="row">
+          <summary>Product features</summary>
+          <div class="row-body"><ul>
+            <li>Zip fastening — secure fit, no slipping mid-treatment</li>
+            <li>Non-sticky surface for client comfort</li>
+            <li>Fire-retardant (Crib 5), UV- and stain-resistant</li>
+            <li>Tested to 1,000,000 abrasion rubs</li>
+          </ul></div>
+        </details>
+        <details class="row">
+          <summary>Dimensions &amp; fit</summary>
+          <div class="row-body">Length 70 cm × Width 50 cm. Fits standard treatment pillows. <em>Pillow not included.</em></div>
+        </details>
+        <details class="row">
+          <summary>Materials &amp; care</summary>
+          <div class="row-body">Vinyl with cotton backing. Vegan. Clean with clear antibacterial spray or clinical wipes, then a damp cloth. Avoid bleach, acetone, alcohol, Barbicide and solvents. Air dry fully.</div>
+        </details>
+        <details class="row">
+          <summary>Shipping &amp; returns</summary>
+          <div class="row-body">Made to order in 8–10 working days, then shipped worldwide. Due to the bespoke nature of our products, all sales are final.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="marquee">
+  <span class="h-tag">Horizon · Marquee / scrolling banner</span>
+  <div class="marquee-track">
+    <span>Medical-grade protection</span><span>·</span><span>Wipe-clean in seconds</span><span>·</span><span>Handmade in the UK</span><span>·</span><span>Eight colours</span><span>·</span>
+    <span>Medical-grade protection</span><span>·</span><span>Wipe-clean in seconds</span><span>·</span><span>Handmade in the UK</span><span>·</span><span>Eight colours</span><span>·</span>
+  </div>
+</section>
+
+<section class="story">
+  <span class="h-tag">Horizon · Editorial split (media + text)</span>
+  <div class="wrap sgrid">
+    <div class="simg"><img src="https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Noir_Flake_Grey_Snow_White_Tan_3_2.jpg?v=1782436163&width=1000" alt="Stack of Hygienie pillow covers"></div>
+    <div>
+      <div class="eyebrow">For practitioners, by practitioners</div>
+      <h2>Turn your room over in minutes, not laundry cycles.</h2>
+      <p>Whether you're an aesthetic practitioner, waxing specialist or beauty therapist, your treatment area should look as considered as your work — and be ready the moment your last client leaves.</p>
+      <p>Hygienie Covers protect your space with a non-sticky, comfortable surface your clients will notice, and a wipe-clean routine your schedule will thank you for.</p>
+      <a href="#">Read our story</a>
+    </div>
+  </div>
+</section>
+
+<section class="colour">
+  <span class="h-tag">Horizon · Flexible block group (hover states native)</span>
+  <div class="wrap">
+    <h2>Eight tones. One standard of hygiene.</h2>
+    <p>Match your covers to your brand and your room. Every colour shares the same medical-grade, wipe-clean finish.</p>
+    <div class="palette">
+      <div class="chip" style="background:#F3EEE4"><small>Snow White</small></div>
+      <div class="chip" style="background:#E4DACB"><small>Cream</small></div>
+      <div class="chip" style="background:#DCD4C7"><small>Flake</small></div>
+      <div class="chip" style="background:#C9A97E"><small>Tan</small></div>
+      <div class="chip" style="background:#B9AB9B"><small>Mushroom</small></div>
+      <div class="chip" style="background:#9AA88F"><small>Sage</small></div>
+      <div class="chip" style="background:#4A392E"><small>Chocolate</small></div>
+      <div class="chip" style="background:#1C1B19"><small>Noir</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <span class="h-tag">Horizon · Accordion / FAQ section</span>
+  <div class="wrap faq-in">
+    <h2>Questions, answered</h2>
+    <details class="row"><summary>How do I clean my cover between clients?</summary><div class="row-body">Spray with a clear antibacterial spray or use clinical wipes, then go over the surface with a clean, damp cloth. Air dry fully before the next use.</div></details>
+    <details class="row"><summary>Will it fit my treatment pillow?</summary><div class="row-body">The cover measures 70 cm × 50 cm with a zip fastening, sized for standard treatment pillows. The pillow itself is not included.</div></details>
+    <details class="row"><summary>Is the material safe for sensitive skin?</summary><div class="row-body">Yes — the surface is non-sticky, antimicrobial and antifungal, designed for direct client contact in professional settings.</div></details>
+    <details class="row"><summary>Why is delivery 8–10 working days?</summary><div class="row-body">Every cover is custom-made in-house in the UK when you order. Because each piece is bespoke, all sales are final.</div></details>
+  </div>
+</section>
+
+<section class="related">
+  <span class="h-tag">Horizon · Product recommendations / collection list</span>
+  <div class="wrap">
+    <h2>Complete your treatment space</h2>
+    <div class="cards">
+      <div class="card"><div class="cimg"><div style="background:linear-gradient(160deg,#E4DACB,#C9A97E)"></div></div><h3>Standard Beauty Cover</h3><p>From £49.99</p></div>
+      <div class="card"><div class="cimg"><div style="background:linear-gradient(160deg,#DCD4C7,#A6947F)"></div></div><h3>Wider Treatment Cover</h3><p>From £59.99</p></div>
+      <div class="card"><div class="cimg"><div style="background:linear-gradient(160deg,#9AA88F,#7C8A72)"></div></div><h3>Mini Treatment Mat</h3><p>From £24.99</p></div>
+      <div class="card"><div class="cimg"><div style="background:linear-gradient(160deg,#4A392E,#1C1B19)"></div></div><h3>Stool Cover</h3><p>From £19.99</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="signup">
+  <span class="h-tag">Horizon · Email signup</span>
+  <div class="wrap">
+    <h2>New colours, first</h2>
+    <p>Be the first to hear about new tones, products and studio tips.</p>
+    <form onsubmit="return false"><input type="email" placeholder="Email address"><button>Sign up</button></form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="flogo">Hygienie Covers</div>
+      <div><a href="#">Shipping policy</a><a href="#">Refund policy</a><a href="#">Privacy</a><a href="#">Contact</a></div>
+    </div>
+    <div style="font-size:12px;opacity:.7">© 2026 Hygienie Covers · Handmade in the UK</div>
+  </div>
+</footer>
+
+<!-- Cart drawer with discount code — a Horizon-native differentiator -->
+<div class="overlay" onclick="document.body.classList.remove('cart-open')"></div>
+<aside class="drawer">
+  <div class="d-head"><h3>Your cart (1)</h3><button class="d-close" onclick="document.body.classList.remove('cart-open')">✕</button></div>
+  <div class="d-body">
+    <div class="d-item">
+      <div class="di"><img src="https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Tan_Flake_Grey_Noir_9_16.jpg?v=1782436070&width=200" alt=""></div>
+      <div>
+        <h4>Hygienie Pillow Cover</h4>
+        <p>Colour: Flake · Qty: 1</p>
+        <p style="color:var(--ink);margin-top:4px;">£39.99</p>
+      </div>
+    </div>
+    <div class="opt-label" style="margin-top:16px;">Discount code</div>
+    <div class="discount"><input placeholder="Enter code"><button>Apply</button></div>
+    <p style="font-size:12px;color:var(--ink-soft);margin-top:10px;">Codes apply directly in the cart drawer — no need to wait for checkout.</p>
+  </div>
+  <div class="d-foot">
+    <div class="d-sub"><span>Subtotal</span><span>£39.99</span></div>
+    <button class="d-checkout">Checkout</button>
+  </div>
+</aside>
+
+<script>
+function q(d){const el=document.getElementById('qv');el.textContent=Math.max(1,parseInt(el.textContent)+d);}
+document.querySelectorAll('.sw').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.sw').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');document.getElementById('cn').textContent=s.dataset.n;}));
+</script>
+</body>
+</html>
