@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hygienie Covers — Standard Beauty Cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--warm-white:#FBF8F3;--soft-beige:#F1EAE0;--stone:#DDD5C9;--taupe:#A6947F;--taupe-deep:#8A7763;--sage:#9AA88F;--sage-deep:#7C8A72;--ink:#1C1B18;--ink-soft:#5C574F;--line:#E5DED2;--serif:'Marcellus',serif;--sans:'Figtree',sans-serif;--r:14px;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:var(--sans);background:var(--warm-white);color:var(--ink);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:400;}
+  button{font-family:var(--sans);}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 44px;}
+  @media(max-width:768px){.wrap{padding:0 20px;}}
+  section{position:relative;}
+
+  .map-toggle{position:fixed;bottom:20px;right:20px;z-index:99;background:var(--ink);color:var(--warm-white);border:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border-radius:99px;cursor:pointer;}
+  .impl{display:none;margin-top:12px;font-size:11.5px;background:#0b5a67;color:#fff;border-radius:6px;padding:6px 10px;width:fit-content;line-height:1.4;}
+  body.show-map .impl{display:block;}
+
+  .announce{background:var(--ink);color:var(--warm-white);text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;}
+  header{position:sticky;top:0;z-index:60;background:rgba(251,248,243,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:20px 0;}
+  nav{display:flex;gap:26px;}
+  nav a{color:var(--ink-soft);text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;}
+  nav a:hover{color:var(--ink);}
+  .logo{font-family:var(--serif);font-size:22px;letter-spacing:.14em;text-transform:uppercase;}
+  .hicons{display:flex;gap:18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+  @media(max-width:860px){nav{display:none;}}
+
+  .product{padding:48px 0 90px;}
+  .pgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:start;}
+  @media(max-width:960px){.pgrid{grid-template-columns:1fr;gap:36px;}}
+  .gal{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:sticky;top:104px;}
+  @media(max-width:960px){.gal{position:static;}}
+  .tile{border-radius:var(--r);overflow:hidden;background:var(--soft-beige);aspect-ratio:4/5;position:relative;}
+  .tile.wide{grid-column:1/-1;aspect-ratio:16/10;}
+  .tile img{width:100%;height:100%;object-fit:cover;}
+  .vtile{display:flex;align-items:flex-end;padding:20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9);transition:background .4s;}
+
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe-deep);margin-bottom:12px;}
+  .stars{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;color:var(--ink-soft);}
+  .stars b{color:#B08D57;letter-spacing:2px;font-weight:400;}
+  .info h1{font-size:38px;line-height:1.12;margin-bottom:10px;}
+  .price{font-size:20px;margin-bottom:4px;}
+  .tax{font-size:12px;color:var(--ink-soft);margin-bottom:18px;}
+  .lede{font-size:15px;color:var(--ink-soft);max-width:44ch;margin-bottom:28px;}
+
+  .step{border:1px solid var(--line);border-radius:16px;background:#fff;padding:22px 24px;margin-bottom:14px;}
+  .step h3{font-size:16px;margin-bottom:4px;display:flex;align-items:center;gap:12px;}
+  .step h3 .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--soft-beige);color:var(--taupe-deep);font-family:var(--sans);font-size:12px;display:flex;align-items:center;justify-content:center;}
+  .step h3 .cur{font-family:var(--sans);font-size:12px;color:var(--ink-soft);letter-spacing:0;font-weight:300;}
+  .step .sub{font-size:12.5px;color:var(--ink-soft);margin:0 0 16px 38px;}
+  .step-in{margin-left:38px;}
+  @media(max-width:560px){.step .sub,.step-in{margin-left:0;}}
+
+  .swatches{display:flex;flex-wrap:wrap;gap:11px;}
+  .sw{width:36px;height:36px;border-radius:50%;cursor:pointer;border:1px solid rgba(0,0,0,.08);}
+  .sw.sel{outline:1.5px solid var(--ink);outline-offset:3px;}
+
+  .cardopts{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .copt{border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:13.5px;background:var(--warm-white);}
+  .copt b{display:block;font-weight:500;}
+  .copt small{color:var(--ink-soft);}
+  .copt .shape{width:44px;height:28px;background:var(--stone);margin-bottom:10px;}
+  .copt .shape.r{border-radius:10px;}
+  .copt.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);}
+
+  .stepper-row{display:flex;align-items:center;gap:16px;margin-top:14px;}
+  .stepper{display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:99px;padding:0 4px;}
+  .stepper button{background:none;border:none;width:36px;height:44px;font-size:16px;cursor:pointer;color:var(--ink);}
+  .stepper span{width:28px;text-align:center;font-size:14px;}
+  .stepper-row small{color:var(--ink-soft);font-size:13px;}
+
+  .addons{display:grid;gap:12px;}
+  .addon{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--warm-white);}
+  .addon.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);}
+  .addon .ai{width:52px;height:60px;border-radius:8px;flex:none;transition:background .4s;}
+  .addon h4{font-size:14.5px;font-family:var(--serif);font-weight:400;}
+  .addon p{font-size:12.5px;color:var(--ink-soft);}
+  .addon .tick{margin-left:auto;width:24px;height:24px;border:1px solid var(--stone);border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;}
+  .addon.sel .tick{background:var(--sage);border-color:var(--sage);color:#fff;}
+
+  .summary{border-radius:16px;background:var(--ink);color:var(--warm-white);padding:26px;margin-top:20px;}
+  .sline{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;color:#CFC9BE;gap:16px;}
+  .sline.total{border-top:1px solid rgba(255,255,255,.18);margin-top:10px;padding-top:14px;font-size:17px;color:#fff;}
+  .atc{width:100%;margin-top:18px;background:var(--warm-white);color:var(--ink);border:none;border-radius:99px;padding:16px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;}
+  .atc:hover{background:var(--soft-beige);}
+  .made{font-size:12px;text-align:center;margin-top:12px;color:#B8B2A8;}
+
+  .rows{border-top:1px solid var(--line);margin-top:26px;}
+  .row{border-bottom:1px solid var(--line);}
+  .row summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:17px 0;cursor:pointer;font-size:13px;letter-spacing:.12em;text-transform:uppercase;}
+  .row summary::-webkit-details-marker{display:none;}
+  .row summary:after{content:'+';font-size:18px;color:var(--taupe-deep);}
+  .row[open] summary:after{content:'–';}
+  .row-body{padding:0 0 20px;font-size:14px;color:var(--ink-soft);}
+
+  footer{background:var(--ink);color:#B8B2A8;padding:56px 0 32px;font-size:13px;margin-top:40px;}
+  .fgrid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:40px;}
+  footer a{color:#B8B2A8;text-decoration:none;margin-right:22px;}
+  footer a:hover{color:#fff;}
+  .flogo{font-family:var(--serif);font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#fff;}
+</style>
+</head>
+<body>
+
+<button class="map-toggle" onclick="document.body.classList.toggle('show-map')">Shopify implementation mapping</button>
+
+<div class="announce">Free UK shipping over £75 &nbsp;·&nbsp; Handmade in the UK &nbsp;·&nbsp; Made to order in 8–10 days</div>
+
+<header>
+  <div class="wrap header-in">
+    <nav><a href="#">Shop</a><a href="#">Colours</a><a href="#">About</a><a href="#">Contact</a></nav>
+    <div class="logo">Hygienie Covers</div>
+    <div class="hicons"><span>Search</span><span>Account</span><span>Cart (0)</span></div>
+  </div>
+</header>
+
+<section class="product">
+  <div class="wrap pgrid">
+
+    <div class="gal">
+      <div class="tile wide"><img src="https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Noir_Flake_Grey_Snow_White_Tan_3_2.jpg?v=1782436163&width=1400" alt="Hygienie covers colour range"></div>
+      <div class="tile vtile" id="vt1" style="background:linear-gradient(160deg,#DCD4C7,#b7ab98)">Flake · On the couch</div>
+      <div class="tile vtile" id="vt2" style="background:linear-gradient(200deg,#DCD4C7,#9c9080)">Flake · Corner detail</div>
+      <div class="tile"><img src="https://hygieniecovers.com/cdn/shop/files/Pillowcases_-_Tan_Flake_Grey_Noir_9_16.jpg?v=1782436070&width=800" alt="Hygienie covers detail"></div>
+      <div class="tile vtile" id="vt3" style="background:linear-gradient(135deg,#DCD4C7,#c9beac)">Flake · Drop &amp; strap</div>
+    </div>
+
+    <div class="info">
+      <div class="eyebrow">Medical-grade · Vegan · Made in the UK</div>
+      <div class="stars"><b>★★★★★</b> 4.9 · <u>127 reviews</u></div>
+      <h1>Standard Beauty Cover</h1>
+      <div class="price">£49.99</div>
+      <div class="tax">Taxes included. Shipping calculated at checkout.</div>
+      <p class="lede">A wipe-clean, antimicrobial couch cover, cut and sewn to your couch. Build yours in four steps — the price updates as you go.</p>
+
+      <div class="step">
+        <h3><span class="n">1</span>Choose your colour <span class="cur" id="cn">— Flake</span></h3>
+        <p class="sub">Eight tones, all medical-grade and wipe-clean.</p>
+        <div class="step-in swatches">
+          <div class="sw" data-n="Snow White" data-c="#F3EEE4" data-c2="#d9d2c2" style="background:#F3EEE4"></div>
+          <div class="sw" data-n="Mushroom" data-c="#B9AB9B" data-c2="#998c7c" style="background:#B9AB9B"></div>
+          <div class="sw sel" data-n="Flake" data-c="#DCD4C7" data-c2="#b7ab98" style="background:#DCD4C7"></div>
+          <div class="sw" data-n="Tan" data-c="#C9A97E" data-c2="#a8875e" style="background:#C9A97E"></div>
+          <div class="sw" data-n="Taupe" data-c="#A6947F" data-c2="#8A7763" style="background:#A6947F"></div>
+          <div class="sw" data-n="Sage" data-c="#9AA88F" data-c2="#7C8A72" style="background:#9AA88F"></div>
+          <div class="sw" data-n="Chocolate" data-c="#4A392E" data-c2="#332720" style="background:#4A392E"></div>
+          <div class="sw" data-n="Noir" data-c="#1C1B19" data-c2="#000" style="background:#1C1B19"></div>
+        </div>
+        <div class="impl step-in">Shopify: native variant option 1 (Colour) with taxonomy swatches — gallery updates per selection</div>
+      </div>
+
+      <div class="step">
+        <h3><span class="n">2</span>Corner style</h3>
+        <p class="sub">Match the corners of your couch for a tailored fit.</p>
+        <div class="step-in cardopts" id="corners">
+          <div class="copt sel" data-v="rounded" onclick="corner(this)"><div class="shape r"></div><b>Rounded corners</b><small>Most common couch style</small></div>
+          <div class="copt" data-v="square" onclick="corner(this)"><div class="shape"></div><b>Square corners</b><small>For squared-off couches</small></div>
+        </div>
+        <div class="impl step-in">Shopify: native variant option 2 (Corner style)</div>
+      </div>
+
+      <div class="step">
+        <h3><span class="n">3</span>Tailor the fit</h3>
+        <p class="sub">Optional extras, made to your couch.</p>
+        <div class="step-in">
+          <div class="cardopts">
+            <div class="copt sel" data-v="0" onclick="dropSel(this,0)"><b>Standard drop</b><small>Included</small></div>
+            <div class="copt" data-v="10" onclick="dropSel(this,10)"><b>Additional drops</b><small>+£10.00 — extra side length</small></div>
+          </div>
+          <div class="stepper-row">
+            <div class="stepper"><button onclick="strap(-1)">−</button><span id="strapV">0</span><button onclick="strap(1)">+</button></div>
+            <small>Additional securing straps · +£5.00 each (max 3)</small>
+          </div>
+        </div>
+        <div class="impl step-in">Shopify: drops = native variant option 3 (priced per variant). Straps = £5 add-on product, added in the same Add to Cart call</div>
+      </div>
+
+      <div class="step">
+        <h3><span class="n">4</span>Complete the set</h3>
+        <p class="sub">Colour-matched to your selection automatically.</p>
+        <div class="step-in addons">
+          <div class="addon" onclick="addon(this,'pillow',12.99)">
+            <div class="ai" id="aiP" style="background:linear-gradient(160deg,#DCD4C7,#b7ab98)"></div>
+            <div><h4>Add a Pillowcase</h4><p>Matched in <span class="mcol">Flake</span> · £12.99</p></div>
+            <div class="tick">✓</div>
+          </div>
+          <div class="addon" onclick="addon(this,'mat',24.99)">
+            <div class="ai" id="aiM" style="background:linear-gradient(200deg,#DCD4C7,#9c9080)"></div>
+            <div><h4>Add a Mini Treatment Mat</h4><p>Matched in <span class="mcol">Flake</span> · £24.99</p></div>
+            <div class="tick">✓</div>
+          </div>
+        </div>
+        <div class="impl step-in">Shopify: colour-matched complementary products, added as separate line items in one click</div>
+      </div>
+
+      <div class="summary">
+        <div class="sline"><span>Standard Beauty Cover — <span id="sumCol">Flake</span>, <span id="sumCorner">rounded</span></span><span>£49.99</span></div>
+        <div class="sline" id="lDrop" style="display:none;"><span>Additional drops</span><span>£10.00</span></div>
+        <div class="sline" id="lStrap" style="display:none;"><span>Additional straps × <span id="lStrapN">0</span></span><span id="lStrapP">£0.00</span></div>
+        <div class="sline" id="lPillow" style="display:none;"><span>Pillowcase — matched</span><span>£12.99</span></div>
+        <div class="sline" id="lMat" style="display:none;"><span>Mini Treatment Mat — matched</span><span>£24.99</span></div>
+        <div class="sline total"><span>Total</span><span id="total">£49.99</span></div>
+        <button class="atc">Add everything to cart</button>
+        <div class="made">Made to order for you in 8–10 working days · All sales final</div>
+      </div>
+
+      <div class="rows">
+        <details class="row">
+          <summary>Materials &amp; care</summary>
+          <div class="row-body">Vinyl with cotton backing. Vegan. Clean with clear antibacterial spray or clinical wipes, then a damp cloth. Avoid bleach, acetone, alcohol, Barbicide and solvents. Air dry fully.</div>
+        </details>
+        <details class="row">
+          <summary>Shipping &amp; returns</summary>
+          <div class="row-body">Made to order in 8–10 working days, then shipped worldwide. Due to the bespoke nature of our products, all sales are final.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="flogo">Hygienie Covers</div>
+      <div><a href="#">Shipping policy</a><a href="#">Refund policy</a><a href="#">Privacy</a><a href="#">Contact</a></div>
+    </div>
+    <div style="font-size:12px;opacity:.7">© 2026 Hygienie Covers · Handmade in the UK</div>
+  </div>
+</footer>
+
+<script>
+let drop=0,straps=0,pillow=0,mat=0;const base=49.99;
+function fmt(n){return '£'+n.toFixed(2);}
+function recalc(){
+  document.getElementById('lDrop').style.display=drop?'flex':'none';
+  document.getElementById('lStrap').style.display=straps?'flex':'none';
+  document.getElementById('lStrapN').textContent=straps;
+  document.getElementById('lStrapP').textContent=fmt(straps*5);
+  document.getElementById('lPillow').style.display=pillow?'flex':'none';
+  document.getElementById('lMat').style.display=mat?'flex':'none';
+  document.getElementById('total').textContent=fmt(base+drop+straps*5+pillow+mat);
+}
+document.querySelectorAll('.sw').forEach(s=>s.addEventListener('click',()=>{
+  document.querySelectorAll('.sw').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');
+  const n=s.dataset.n,c=s.dataset.c,c2=s.dataset.c2;
+  document.getElementById('cn').textContent='— '+n;
+  document.getElementById('sumCol').textContent=n;
+  document.getElementById('vt1').style.background=`linear-gradient(160deg,${c},${c2})`;document.getElementById('vt1').textContent=n+' · On the couch';
+  document.getElementById('vt2').style.background=`linear-gradient(200deg,${c},${c2})`;document.getElementById('vt2').textContent=n+' · Corner detail';
+  document.getElementById('vt3').style.background=`linear-gradient(135deg,${c},${c2})`;document.getElementById('vt3').textContent=n+' · Drop & strap';
+  document.getElementById('aiP').style.background=`linear-gradient(160deg,${c},${c2})`;
+  document.getElementById('aiM').style.background=`linear-gradient(200deg,${c},${c2})`;
+  document.querySelectorAll('.mcol').forEach(m=>m.textContent=n);
+}));
+function corner(t){document.querySelectorAll('#corners .copt').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');document.getElementById('sumCorner').textContent=t.dataset.v;}
+function dropSel(t,v){t.parentElement.querySelectorAll('.copt').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');drop=v;recalc();}
+function strap(d){straps=Math.min(3,Math.max(0,straps+d));document.getElementById('strapV').textContent=straps;recalc();}
+function addon(t,k,p){t.classList.toggle('sel');const on=t.classList.contains('sel');if(k==='pillow')pillow=on?p:0;else mat=on?p:0;recalc();}
+</script>
+</body>
+</html>
